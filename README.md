@@ -37,7 +37,7 @@ O código foi escrito pela equipa com ajuda de assistentes de código de IA (Cla
 
 ## Como testar (para o júri)
 
-1. Abre https://studyai-umber.vercel.app e clica no botão **Acessibilidade** (canto inferior esquerdo): experimenta "Muito legível", "Alto contraste" e "Muito grande". Funciona sem conta.
+1. Abre https://studyai-umber.vercel.app e clica no botão **Acessibilidade** (canto inferior direito): experimenta "Muito legível", "Alto contraste" e "Muito grande". Funciona sem conta.
 2. Cria conta (ou usa as credenciais de teste em [`docs/SUBMISSION.md`](docs/SUBMISSION.md)).
 3. **Assistente IA** → "Explica-me funções quadráticas passo a passo." → carrega em 🔊 para ouvir, em **Explica mais simples**, ou no microfone para ditar a pergunta (Chrome/Edge).
 4. **Resumos** → cola dois parágrafos → gera → **Ouvir o resumo**.
