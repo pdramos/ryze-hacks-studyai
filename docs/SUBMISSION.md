@@ -1,90 +1,127 @@
-# Submissão — Ryze Hacks 2026
+# Submissão — Ryze Hacks 2026 (Devpost)
 
-> Campos entre `[[ ]]` dependem das regras oficiais do hackathon e ainda têm de ser confirmados.
+Regras oficiais: https://ryzehacks.devpost.com/rules
 
-## Dados rápidos
+## ⏰ Prazo
 
-| Campo | Valor |
-| --- | --- |
-| Nome do projeto | StudyAI |
-| Tagline (≤ 80 car.) | A tua IA para estudar, organizar e construir o teu futuro. |
-| Demo | https://studyai-umber.vercel.app |
-| Código | `[[URL do novo repositório]]` |
-| Vídeo | `[[URL do vídeo]]` |
-| Equipa | Pedro Ramos, Martim, Vicente |
-| Categoria / desafio | `[[a confirmar]]` |
-| Plataforma de submissão | `[[Devpost / outra]]` |
-| Prazo | `[[data e hora, com fuso]]` |
-| Credenciais de teste | `[[criar conta de teste dedicada; NÃO usar contas reais]]` |
+**17 dez 2026, 23:45 PST = 18 dez 07:45 UTC** (Portugal continental: 07:45 de 18 dez · Brasil/Brasília: 04:45 de 18 dez · Dubai: 11:45). Submissões tardias **não são avaliadas**. Submete com pelo menos 2 horas de folga.
 
-## Descrição curta (~280 caracteres)
+## O que só tu podes fazer (a plataforma exige a tua conta)
 
-StudyAI é uma plataforma de estudo em português de Portugal para o 7.º ao 12.º ano. O assistente de IA explica passo a passo em vez de dar só a resposta, e junta resumos, tarefas, calendário, Pomodoro e construtor de CV num só espaço.
+1. **Conta Ryze** — todos os membros precisam de uma (ryzeapp.org).
+2. **Registo no site da Ryze** (botão Register na página do hackathon) → recebes o **Submission ID `RYZE-XXXXXX`**. Sem ele o projeto pode não ser avaliado.
+3. **Registo no Devpost** em https://ryzehacks.devpost.com/ (Join hackathon).
+4. **Vídeo** ≤ 3 min, em YouTube ou Vimeo (público ou não listado).
+5. **Criar o projeto no Devpost** e colar os textos abaixo.
 
-## Descrição longa
+Elegibilidade: estudantes com 13–22 anos a 10 dez; equipa de 1 a 4; menores precisam de o encarregado de educação saber. Equipa mista compete na divisão do mais velho (Junior 13–15, High School 16–18, Undergraduate 19–22).
 
-### Inspiração
-Estudar sozinho é difícil quando ninguém explica o caminho. Os alunos usam cinco ferramentas diferentes e, quando a matéria aperta, não sabem por onde começar. Explicações privadas custam 10 a 25 € por hora.
+## Transparência
 
-### O que faz
-- **Assistente de IA** que guia o raciocínio passo a passo, em pt-PT, e lembra que as respostas podem conter erros.
-- **Resumos** gerados a partir dos apontamentos do aluno.
-- **Tarefas, calendário e Pomodoro** com estatísticas semanais.
-- **Construtor de CV** a partir de dados introduzidos pelo aluno.
-- **Contas** com sincronização e quotas Free/Premium impostas no servidor.
+Isto é importante: as regras dizem *"Work must be started and built between the start and the deadline… the project itself must be new."*
 
-### Como foi construído
-Next.js 15 + React 19 + TypeScript no Vercel. Supabase para autenticação e PostgreSQL com RLS por utilizador. As quotas diárias/mensais são consumidas de forma atómica em funções PostgreSQL. A IA corre no servidor via Groq (ou OpenAI); sem chave configurada, devolve erro explícito e nunca inventa respostas. 19 ficheiros de testes cobrem planos, quotas, formatação de respostas, tarefas, CV e temporizador.
+A StudyAI foi criada a **22 out 2026**, antes do hackathon (10 dez). Por isso:
 
-### Desafios
-- Fazer a IA ensinar em vez de responder: prompt pedagógico e verificações do formato das respostas (`tests/study-prompt.test.mjs`, `tests/answer-guards.test.mjs`).
-- Impedir abuso de quotas: contagem no servidor, não no cliente.
-- Privacidade de menores: exportação e eliminação de conta; fluxo de consentimento parental ainda por fazer.
+- O README e a descrição dizem **claramente** o que já existia e o que foi feito durante o evento. Não escrevemos que o produto foi construído do zero.
+- Durante o evento (17 dez, ver histórico do git neste repositório) foram feitos: menu de acessibilidade, leitura em voz alta, ditado por voz, "explica mais simples", respiração guiada, correção de segurança, testes e documentação.
+- **Recomendado:** enviar um email curto a **hackathon@ryzeapp.org** antes de submeter, a explicar isto e a perguntar se o projeto é elegível. Se disserem que não, é melhor saber agora do que ser desqualificado depois ("false information" e "plagiarism" são motivos de desqualificação). Modelo no fim deste ficheiro.
+- Uso de IA: declarado no README (assistentes de código + modelos em runtime).
 
-### Do que nos orgulhamos
-Produto publicado e funcional, feito por três estudantes, com segurança de dados tratada desde o início.
+## Campos do Devpost (copiar e colar)
 
-### O que aprendemos
-Product-market fit para estudantes passa por confiança: transparência sobre erros da IA e sobre limites do produto.
+**Project name:** StudyAI
 
-### Próximos passos
-Análise de PDFs e imagens, flashcards, quizzes, simuladores de exames nacionais, consentimento parental, checkout Premium.
+**Elevator pitch (≤ 200 caracteres):**
+> An AI tutor that teaches instead of just answering — with built-in accessibility: dyslexia-friendly mode, read-aloud, voice input and guided breathing. For students in Portugal.
+
+**Tracks:** AI in Education · Accessible Education · Student Wellbeing and Productivity
+(Opt-in de prémios por track: escolhe **Best AI in Education** ou **Best Accessible Education** — só ganhas um prémio por projeto.)
+
+**Submission ID:** `RYZE-______`
+
+**Try it out / links:**
+- Demo: https://studyai-umber.vercel.app
+- Code: https://github.com/pdramos/ryze-hacks-studyai
+- Video: `[URL]`
+
+**Built with:** Next.js, React, TypeScript, Supabase, PostgreSQL, Groq, OpenAI API, Vercel, Web Speech API
+
+### About the project (Devpost "story")
+
+**Inspiration**
+Studying alone is hard when nobody explains the path. Students juggle a notebook, a class group chat, Google, YouTube and a to-do app, and private tutoring costs €10–25 an hour. Generic AI tools hand over the final answer without teaching, and they rarely work for students with dyslexia, low vision or trouble writing. We wanted one place where an AI helps you *understand*, and where every student can use it.
+
+**What it does**
+StudyAI is a study platform in European Portuguese for grades 7–12. The AI assistant explains step by step and guides the student to solve it alone. Alongside it: summaries from the student's own notes, tasks, calendar, a Pomodoro focus timer and a CV builder.
+
+*New for Ryze Hacks:*
+- **Accessibility menu on every page**: text up to 125%, the Atkinson Hyperlegible typeface (designed for dyslexia and low vision), wider spacing, high contrast in light and dark mode, and reduced motion. Saved per device; respects the OS "reduce motion" setting.
+- **Read aloud**: every AI answer and summary can be spoken in a Portuguese voice.
+- **Voice input**: dictate your question instead of typing.
+- **"Explain it simpler"**: one click and the AI re-explains with short sentences, a concrete example and a check question.
+- **Guided breathing** (4-4-6) during Pomodoro breaks, for stress and focus.
+
+**How we built it**
+Next.js 15 and React 19 on Vercel; Supabase for auth and PostgreSQL with row-level security; quotas enforced atomically in PostgreSQL functions so the client cannot cheat; the AI runs server-side (Groq/OpenAI) with a pedagogical system prompt and output guards. Accessibility preferences are a small pure module (`lib/a11y-prefs.mjs`, unit-tested) that sets `data-a11y-*` attributes on `<html>`; styles use design tokens so high contrast works across the whole app. Voice uses the browser's Web Speech API, so no audio ever reaches our servers. 113 automated tests.
+
+**Challenges**
+Making the AI teach instead of answer; making high contrast work across a token-based design system in light and dark; and finding that our own security headers blocked the microphone (`Permissions-Policy`), which we fixed to same-origin only.
+
+**Accomplishments that we're proud of**
+A live product used by real students' workflows, built by three students, where accessibility is part of the study flow rather than an afterthought.
+
+**What we learned**
+Trust matters most: the assistant never fakes answers when it is offline, always says it can be wrong, and respects privacy for minors.
+
+**What's next**
+PDF and image analysis, flashcards and quizzes, national-exam simulators, verified parental consent, more languages for migrant students, and a checkout for Premium.
+
+**Disclosure (add to the description)**
+> StudyAI started on 22 Oct 2026 as a school project, before this hackathon. The accessibility menu, read-aloud, voice input, "explain simpler" and guided breathing were built during Ryze Hacks, on top of the existing product. We used AI coding assistants (Claude Code, among others) and understand and can explain the project.
 
 ## Limitações conhecidas
-
-(Dizer isto ao júri é melhor do que ser descoberto.)
 
 - O registo pede confirmação de autorização para menores, mas **não verifica idade nem autorização parental**.
 - `/privacy` e `/terms` são minutas com campos por preencher.
 - O Premium é ativado manualmente; não há pagamentos.
-- Sem Supabase e sem chave de IA configuradas, a app não tem modo de demonstração.
-- Os limites do nível gratuito da Groq (30 pedidos/min, 1 000/dia) podem afetar uma avaliação com muitos juízes em simultâneo.
+- Sem Supabase e sem chave de IA a app não funciona na totalidade (não há modo de demonstração por decisão de produto: nunca simulamos respostas).
+- O nível gratuito da Groq (30 pedidos/min, 1 000/dia) pode esgotar com muitos juízes: confirma a chave antes de submeter.
+- Ditado por voz: só em Chrome/Edge/Safari; o botão não aparece onde o browser não o suporta.
 
 ## Checklist final
 
-**Antes de submeter**
-- [ ] Regras oficiais lidas e `[[campos]]` acima preenchidos
-- [ ] Repositório público com este README, LICENSE e sem segredos (`git log -p | grep -i key`)
-- [ ] https://studyai-umber.vercel.app abre e `/api/status` mostra `accountConfigured` e `quotaEnforced` a `true`
-- [ ] Chave Groq com quota suficiente para o período de avaliação
-- [ ] Conta de teste criada e a funcionar (confirmação de email já feita)
-- [ ] Vídeo gravado, ≤ `[[limite]]` min, público/não listado
-- [ ] 3 a 5 screenshots em `docs/assets/`
-- [ ] `npm run typecheck && npm test && npm run build` passam
-- [ ] Todos os membros da equipa adicionados na plataforma
+**Já feito neste repositório**
+- [x] Código, README, LICENSE, testes (113 passam), build ok
+- [x] Funcionalidades novas + transparência sobre o que já existia
+- [x] Texto do Devpost (acima)
 
-**No dia**
-- [ ] Submeter com pelo menos 2 h de folga antes do prazo
-- [ ] Abrir a página da submissão em janela anónima para confirmar que está visível
-- [ ] Guardar o comprovativo / email de confirmação
+**Falta fazer (tu)**
+- [ ] **Publicar a versão nova no site** (ver passo no fim do chat: ligar o projeto Vercel a este repositório ou fazer push para `pdramos/study`)
+- [ ] Confirmar que https://studyai-umber.vercel.app mostra o botão **Acessibilidade** e `/api/status` tem `accountConfigured` e `quotaEnforced` a `true`
+- [ ] Criar **conta de teste** para o júri e pôr as credenciais no campo "Testing instructions" do Devpost (não no repositório)
+- [ ] Conferir que a chave Groq tem quota para a semana de avaliação (18–23 dez)
+- [ ] Gravar o vídeo ≤ 3 min (guião abaixo) e carregar no YouTube/Vimeo
+- [ ] Tirar 3–5 screenshots (landing, menu de acessibilidade aberto, assistente a ler em voz alta, resumo, foco com respiração) para a galeria do Devpost
+- [ ] Todos com conta Ryze; Submission ID colado
+- [ ] Email a hackathon@ryzeapp.org sobre a elegibilidade (recomendado)
+- [ ] Submeter, abrir a página em janela anónima e guardar o email de confirmação
 
-## Guião do vídeo (≈ 2 min)
+## Guião do vídeo (≤ 3:00, em português com legendas em inglês, ou o contrário)
 
 | Tempo | Ecrã | Narração |
 | --- | --- | --- |
-| 0:00–0:15 | Título + dashboard | "Quantas vezes estudaste três horas e sentiste que não aprendeste nada? O problema é falta de método." |
-| 0:15–0:35 | Landing page | "StudyAI junta assistente, resumos, tarefas, calendário e Pomodoro. Em português de Portugal, para o 7.º ao 12.º ano." |
-| 0:35–1:10 | Assistente IA: funções quadráticas | "A IA não dá a resposta final: guia o raciocínio com perguntas até o aluno resolver sozinho." |
-| 1:10–1:30 | Resumos | "Colamos os apontamentos e geramos o resumo." |
-| 1:30–1:45 | Tarefas, calendário, Pomodoro | "E tudo o que é organização vive no mesmo sítio." |
-| 1:45–2:00 | Slide: stack + equipa + URL | "Next.js, Supabase, Groq. Feito por três estudantes. Experimenta em studyai-umber.vercel.app." |
+| 0:00–0:15 | Landing | "Quantas vezes estudaste três horas e sentiste que não aprendeste nada? E se tens dislexia, ainda é mais difícil." |
+| 0:15–0:35 | Landing → botão Acessibilidade | "A StudyAI é uma plataforma de estudo com IA para o 7.º ao 12.º ano. E é acessível desde o primeiro clique." |
+| 0:35–1:00 | Menu: Muito legível, Alto contraste, Muito grande | "Letra desenhada para dislexia, alto contraste, texto maior. Tudo guardado no dispositivo." |
+| 1:00–1:50 | Assistente: funções quadráticas | "A IA não dá a resposta final: guia o raciocínio. Ouvimos a resposta em voz alta. Se não percebi, 'Explica mais simples'. E em vez de escrever, posso ditar a pergunta." |
+| 1:50–2:15 | Resumos → Ouvir o resumo | "Cola os apontamentos, gera o resumo e ouve-o." |
+| 2:15–2:35 | Foco → pausa → Respirar | "Nas pausas do Pomodoro, um minuto de respiração guiada para baixar o stress." |
+| 2:35–3:00 | Slide: stack, equipa, URL | "Next.js, Supabase, 113 testes. Feito por três estudantes. Experimenta em studyai-umber.vercel.app." |
+
+Dica: grava em 1080p; mostra o ecrã a funcionar, sem slides longos. Ensaia uma vez.
+
+## Modelo de email para hackathon@ryzeapp.org
+
+> Subject: Eligibility question — StudyAI (Submission ID RYZE-XXXXXX)
+>
+> Hello Ryze team, we are a team of three students registered for Ryze Hacks 2026. Our project, StudyAI, started on 22 Oct 2026 as a school project, before the event. During Ryze Hacks we built new features on top of it (accessibility menu, read-aloud, voice input, "explain simpler" and guided breathing) and we state this clearly in our submission. Could you confirm that our project is eligible, or tell us if you would prefer us to submit only the new features? Repository: https://github.com/pdramos/ryze-hacks-studyai. Thank you!
