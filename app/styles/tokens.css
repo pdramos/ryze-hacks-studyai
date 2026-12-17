@@ -1,0 +1,243 @@
+/* ==========================================================================
+   StudyAI — design tokens
+   Direção: "Caderno pessoal" — papel de caderno, a cor da capa escolhida
+   pelo estudante e o amarelo do marcador só para o que é urgente.
+   Regra: nenhuma cor literal fora deste ficheiro.
+   ========================================================================== */
+
+:root {
+  /* Cor — superfícies */
+  --paper: #f4f6fa;
+  --paper-2: #eaeef5;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+
+  /* Cor — tinta */
+  --ink: #141a2e;
+  --ink-2: #454e63;
+  --ink-3: #5d667b;
+
+  /* Cor — linhas */
+  --rule: #dde2ec;
+  --rule-strong: #c4cbd9;
+  /* Bordas de campos e caixas de seleção: pelo menos 3:1 com o fundo. */
+  --control-border: #7d869a;
+
+  /* Cor — marca */
+  --brand: #2440b3;
+  --brand-ink: #1b3189;
+  --on-brand: #ffffff;
+  --brand-soft: #e9edfb;
+  --accent: #ffc53d;
+  --accent-soft: #fff4d6;
+  --accent-ink: #3d2c00;
+  --accent-soft-ink: #3d2c00;
+
+  /* Cor — estados */
+  --success: #1e7a52;
+  --success-soft: #e6f3ec;
+  --warning: #9a5b00;
+  --warning-soft: #fdf1dc;
+  --danger: #b3261e;
+  --danger-soft: #fbeae8;
+
+  /* Tipografia */
+  /* --nf-* vêm do next/font (app/layout.tsx) e já incluem uma fonte de
+     recurso ajustada ao tamanho da real, para os títulos não saltarem. */
+  --font-display: var(--nf-display, "Bricolage Grotesque"), "Segoe UI", system-ui, sans-serif;
+  --font-ui: var(--nf-ui, "Instrument Sans"), "Segoe UI", system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;  /* 13 */
+  --text-sm: 0.875rem;   /* 14 */
+  --text-md: 0.9375rem;  /* 15 */
+  --text-base: 1rem;     /* 16 */
+  --text-lg: 1.0625rem;  /* 17 */
+  --text-xl: 1.25rem;    /* 20 */
+  --text-2xl: 1.5rem;    /* 24 */
+  --text-3xl: 1.875rem;  /* 30 */
+  --text-4xl: 2.5rem;    /* 40 */
+  --text-5xl: 3rem;
+  /* Título de cada página: grande e sempre o mesmo em todas as abas. */
+  --text-page: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+
+  /* Espaço — grelha de 4 */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+
+  /* Forma */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* Elevação — quase nenhuma; o caderno vive de linhas */
+  --shadow-1: 0 1px 2px rgba(18, 22, 28, 0.04);
+  --shadow-2: 0 18px 40px rgba(18, 22, 28, 0.12);
+  --scrim: rgba(18, 22, 28, 0.3);
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --t-fast: 120ms;
+  --t-base: 180ms;
+  --t-slow: 240ms;
+
+  /* Layout */
+  --rail-w: 252px;
+  --page-max: 1040px;
+  --focus-max: 760px;
+  --header-h: 64px;
+
+  /* Capa do caderno (cartão do objetivo): fica sempre saturada, com texto
+     branco, nos dois temas. */
+  --cover: var(--brand);
+  --cover-band: #ffffff2e;
+
+  /* Cores das disciplinas (lib/subjects.mjs): todas com ≥ 4,5:1 sobre
+     --surface, para servirem de ponto, faixa ou texto. */
+  --subj-0: #2440b3;
+  --subj-1: #0f6e7a;
+  --subj-2: #a3367a;
+  --subj-3: #4f6b1c;
+  --subj-4: #6b4fa0;
+  --subj-5: #7a5a44;
+  --subj-6: #1b6a9c;
+  --subj-7: #4c5a75;
+}
+
+/* Cada elemento com data-tone recebe a cor da sua disciplina em --subject. */
+[data-tone="0"] { --subject: var(--subj-0); }
+[data-tone="1"] { --subject: var(--subj-1); }
+[data-tone="2"] { --subject: var(--subj-2); }
+[data-tone="3"] { --subject: var(--subj-3); }
+[data-tone="4"] { --subject: var(--subj-4); }
+[data-tone="5"] { --subject: var(--subj-5); }
+[data-tone="6"] { --subject: var(--subj-6); }
+[data-tone="7"] { --subject: var(--subj-7); }
+
+/* --- Cor pessoal ----------------------------------------------------------
+   A cor escolhida no perfil substitui a marca em toda a app. Todas têm
+   contraste ≥ 4,5:1 com texto branco. */
+[data-color="blue"]   { --brand: #2440b3; --brand-ink: #1b3189; --brand-soft: #e8ecfb; }
+[data-color="green"]  { --brand: #1d6b47; --brand-ink: #154f35; --brand-soft: #e3f2ea; }
+[data-color="purple"] { --brand: #5b3fa0; --brand-ink: #452f7c; --brand-soft: #efeaf9; }
+[data-color="red"]    { --brand: #b3261e; --brand-ink: #8a1d17; --brand-soft: #fbe9e7; }
+[data-color="teal"]   { --brand: #0e6670; --brand-ink: #0a4d55; --brand-soft: #e1f1f3; }
+[data-color="orange"] { --brand: #a84600; --brand-ink: #823600; --brand-soft: #fdeee2; }
+
+[data-theme="dark"] {
+  --paper: #0f1320;
+  --paper-2: #141a29;
+  --surface: #171d2c;
+  --surface-2: #1c2334;
+
+  --ink: #eceef2;
+  --ink-2: #a7aeb9;
+  --ink-3: #8b93a1;
+
+  --rule: #2b313a;
+  --rule-strong: #3a414c;
+  --control-border: #737c90;
+
+  --brand: #8fa5ff;
+  --brand-ink: #b9c6ff;
+  --on-brand: #0f1216;
+  --brand-soft: #1e2742;
+  --cover: #2440b3;
+  --accent: #ffc53d;
+  --accent-soft: #33290f;
+  --accent-ink: #3d2c00; /* sobre --accent (amarelo) */
+  --accent-soft-ink: #f5d77a; /* sobre --accent-soft */
+
+  --success: #5fc79b;
+  --success-soft: #122b22;
+  --warning: #e0a24f;
+  --warning-soft: #2e2413;
+  --danger: #f08a82;
+  --danger-soft: #2e1717;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --subj-0: #8fa5ff;
+  --subj-1: #5cc6d3;
+  --subj-2: #ec8ac4;
+  --subj-3: #a8c96a;
+  --subj-4: #b9a3ff;
+  --subj-5: #c9a68c;
+  --subj-6: #6fb6e6;
+  --subj-7: #a9b5cc;
+}
+
+[data-theme="dark"][data-color="blue"]   { --brand: #8fa5ff; --brand-ink: #b9c6ff; --brand-soft: #1e2742; --cover: #2440b3; }
+[data-theme="dark"][data-color="green"]  { --brand: #6fd3a1; --brand-ink: #a6e6c5; --brand-soft: #13291f; --cover: #1d6b47; }
+[data-theme="dark"][data-color="purple"] { --brand: #b9a3ff; --brand-ink: #d6c9ff; --brand-soft: #261e3d; --cover: #5b3fa0; }
+[data-theme="dark"][data-color="red"]    { --brand: #ff9a91; --brand-ink: #ffc2bc; --brand-soft: #321816; --cover: #b3261e; }
+[data-theme="dark"][data-color="teal"]   { --brand: #6fd0da; --brand-ink: #a6e3e9; --brand-soft: #102a2d; --cover: #0e6670; }
+[data-theme="dark"][data-color="orange"] { --brand: #ffad6b; --brand-ink: #ffcda3; --brand-soft: #33200f; --cover: #a84600; }
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+p { margin: 0; }
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* prefers-reduced-motion: definido uma única vez em base.css */
