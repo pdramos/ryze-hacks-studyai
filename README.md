@@ -1,93 +1,97 @@
 # StudyAI — Ryze Hacks 2026
 
-**Uma IA que ensina a pensar, e que qualquer aluno consegue usar.**
+**An AI tutor that teaches you to think, and that every student can use.**
 
-> **Demo online:** https://studyai-umber.vercel.app
-> **Tracks:** AI in Education · Accessible Education · Student Wellbeing & Productivity
+> **Live demo:** https://studyai-umber.vercel.app — click **Try without an account** (no email, no password)
+> **Track:** Accessible Education (also touches AI in Education and Student Wellbeing & Productivity)
 
 ![Ryze Hacks 2026](docs/assets/banner.png)
 
-StudyAI é uma plataforma de estudo em português de Portugal para alunos do 7.º ao 12.º ano. O assistente **não dá só a resposta**: guia o aluno passo a passo até ele resolver sozinho. Tudo o resto do estudo (resumos, tarefas, calendário, foco, CV) vive no mesmo sítio — e agora é **acessível a alunos com dislexia, baixa visão, dificuldade em escrever ou ansiedade**.
+StudyAI is a study platform for students in grades 7–12. Its AI assistant does **not just hand over the answer**: it guides the student step by step until they can solve it alone. Summaries, tasks, a planner, a focus timer and a CV builder live in the same place — and it is now **usable by students with dyslexia, low vision, difficulty writing or study anxiety**.
 
 ---
 
-## O problema
+## The problem
 
-Um aluno usa o caderno, o grupo da turma, o Google, o YouTube e uma app de tarefas. A informação está espalhada e, quando a matéria aperta, a pergunta é sempre a mesma: **por onde começo?** Explicações privadas custam 10 a 25 € por hora, e as ferramentas de IA generalistas dão a resposta final sem ensinar — e raramente pensam em alunos com necessidades diferentes.
+A student juggles a notebook, a class group chat, Google, YouTube and a to-do app. Information is scattered, and when the material gets hard the question is always the same: *where do I start?* Private tutoring costs €10–25 an hour, and general-purpose AI tools give the final answer without teaching it — and rarely think about students with different needs.
 
-## O que construímos para o Ryze Hacks
+## Try it in 30 seconds (for judges)
 
-| Novo no hackathon | Track | O que faz |
+1. Open https://studyai-umber.vercel.app and click **Try without an account**. You enter instantly as a guest (anonymous session, free-plan limits: 10 AI questions per day).
+2. Click the **Accessibility** button (bottom-right, on every page, also before entering): try "Very readable", "High contrast" and "Extra large".
+3. **Assistant** → ask *"Explain quadratic functions step by step."* → press 🔊 to hear the answer, **Explain it simpler** to re-explain, or the microphone to dictate a question (Chrome/Edge).
+4. **Summaries** → paste two paragraphs of notes → **Create summary** → **Read the summary aloud**.
+5. **Focus** → start a session; during the break, the guided breathing exercise appears.
+
+## What we built for Ryze Hacks
+
+| New during the hackathon | Track | What it does |
 | --- | --- | --- |
-| **Menu de Acessibilidade** (botão em todas as páginas) | Accessible Education | Texto até 125%, tipo de letra *Atkinson Hyperlegible* (desenhada para dislexia e baixa visão), espaçamento amplo, **alto contraste** (claro e escuro), animações reduzidas. Respeita `prefers-reduced-motion`. Guardado no dispositivo. |
-| **Ouvir em voz alta** | Accessible Education | Cada resposta da IA e cada resumo podem ser lidos em voz alta, com voz pt-PT quando existe. Uma leitura de cada vez, com botão de parar. |
-| **Ditado por voz** | Accessible Education | O aluno dita a pergunta ao assistente (pt-PT) em vez de escrever. |
-| **"Explica mais simples"** | AI in Education | Um clique pede à IA para reexplicar com frases curtas, exemplo concreto e uma pergunta de verificação. |
-| **Respiração guiada 4-4-6** | Wellbeing & Productivity | Nas pausas do Pomodoro, 1 minuto de respiração guiada (inspira 4 s, segura 4 s, expira 6 s). |
-| Correção de segurança | — | O limite de tamanho dos dados passou a valer também *depois* da fusão de sessões no servidor. |
+| **Accessibility menu** (button on every page) | Accessible Education | Text up to 125%, *Atkinson Hyperlegible* typeface (designed for dyslexia and low vision), wide spacing, **high contrast** (light and dark), reduced motion. Respects `prefers-reduced-motion`. Saved on the device. |
+| **Read aloud** | Accessible Education | Every AI answer and every summary can be read aloud. One reading at a time, with a stop button. |
+| **Voice input** | Accessible Education | Dictate your question to the assistant instead of typing. |
+| **"Explain it simpler"** | AI in Education | One click asks the AI to re-explain with short sentences, a concrete example and a check question. |
+| **Guided breathing 4-4-6** | Wellbeing & Productivity | During Pomodoro breaks, a one-minute exercise (in 4 s, hold 4 s, out 6 s). |
+| **Try without an account** | Accessible Education | Anonymous guest sessions so anyone can try the product with no email or password. |
+| **Fully English interface and tutor replies** | — | The whole UI, legal pages and AI answers are in English. The Portuguese version is kept at the [`pt-version`](https://github.com/pdramos/ryze-hacks-studyai/tree/pt-version) tag. |
+| Security fix | — | The data-size limit now also applies *after* merging focus sessions on the server. Microphone allowed for same-origin only in `Permissions-Policy`. |
 
-Tudo o novo tem testes (`tests/a11y-prefs.test.mjs`) e funciona sem chave de IA, porque é feito no browser.
+The accessibility logic is a small pure module with unit tests (`lib/a11y-prefs.mjs`, `tests/a11y-prefs.test.mjs`).
 
-## O que já existia antes do hackathon (transparência)
+## Transparency: what existed before the hackathon
 
-A StudyAI nasceu a **22 de outubro de 2026** como projeto escolar de criação de empresa, em https://github.com/pdramos/study (94 commits antes do hackathon). Já tinha: assistente de IA passo a passo, resumos, tarefas, calendário, Pomodoro, construtor de CV, contas Supabase, quotas Free/Premium e deploy no Vercel. **Este repositório é esse produto mais o trabalho feito durante o Ryze Hacks acima.** Não o apresentamos como construído do zero na semana do evento — pedimos ao júri que avalie sobretudo as funcionalidades marcadas como novas, e o produto completo que as suporta. Ver [`docs/SUBMISSION.md`](docs/SUBMISSION.md#transparência).
+StudyAI started on **22 October 2026** as a school entrepreneurship project, in [github.com/pdramos/study](https://github.com/pdramos/study) (97 commits before the event). It already had: the step-by-step AI assistant, summaries, tasks, planner, Pomodoro timer, CV builder, Supabase accounts, Free/Premium quotas and the Vercel deployment. **This repository is that product plus the work listed above, done during Ryze Hacks.** We are not presenting the whole product as built in event week — we ask judges to weigh the features marked new, and the full product that supports them.
 
-### Uso de IA na construção
-O código foi escrito pela equipa com ajuda de assistentes de código de IA (Claude Code, entre outros). A equipa revê e consegue explicar o projeto. Em runtime, o assistente usa modelos via Groq/OpenAI no servidor.
+Commits made during the event (17 Dec 2026), in this repository: `c72783a` (accessibility, read aloud, voice input, "explain simpler", breathing, security fix), `93f7de4` and `05d60cd` (guest sign-in, button placement), `02a92f1` (English interface and AI replies). Details: [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
-## Como testar (para o júri)
+### AI use
+The code was written by the team with the help of AI coding assistants (Claude Code, among others); the team reviews it and can explain the project. At runtime, the assistant calls models through Groq/OpenAI on the server.
 
-1. Abre https://studyai-umber.vercel.app e clica no botão **Acessibilidade** (canto inferior direito): experimenta "Muito legível", "Alto contraste" e "Muito grande". Funciona sem conta.
-2. Cria conta (ou usa as credenciais de teste em [`docs/SUBMISSION.md`](docs/SUBMISSION.md)).
-3. **Assistente IA** → "Explica-me funções quadráticas passo a passo." → carrega em 🔊 para ouvir, em **Explica mais simples**, ou no microfone para ditar a pergunta (Chrome/Edge).
-4. **Resumos** → cola dois parágrafos → gera → **Ouvir o resumo**.
-5. **Foco** → termina uma sessão (ou escolhe a pausa) → **Respirar 1 minuto**.
+## Judging criteria → where to look
 
-## Critérios do júri → onde ver
-
-| Critério | Onde |
+| Criterion | Where |
 | --- | --- |
-| Impacto e relevância (25) | 386 mil alunos do secundário em PT; acessibilidade para dislexia/baixa visão; alternativa gratuita às explicações |
-| Execução técnica (25) | Next.js 15 + Supabase RLS; quotas atómicas no PostgreSQL; 113 testes; cabeçalhos de segurança (HSTS, anti-framing); IA no servidor sem inventar respostas |
-| Inovação (20) | IA pedagógica que ensina em vez de responder + acessibilidade integrada no fluxo de estudo |
-| Design e UX (15) | Sistema "Caderno", temas claro/escuro, 6 cores, WCAG: contraste ≥ 3:1 nos controlos, foco visível, skip-link |
-| Apresentação (15) | Vídeo ≤ 3 min e [`docs/SUBMISSION.md`](docs/SUBMISSION.md) |
+| Impact (25) | Accessibility for dyslexia and low vision built into the study flow; a free alternative to private tutoring; guest mode removes sign-up friction |
+| Technical (25) | Next.js 15 + Supabase RLS; atomic quotas in PostgreSQL; 116 automated tests; security headers (HSTS, anti-framing); server-side AI that never fakes answers |
+| Innovation (20) | A pedagogical AI that teaches instead of answering, with accessibility part of the study flow |
+| Design & UX (15) | "Notebook" design system, light/dark themes, 6 colours, WCAG-minded: ≥ 3:1 control contrast, visible focus, skip link |
+| Presentation (15) | ≤ 3-minute demo video and [`docs/SUBMISSION.md`](docs/SUBMISSION.md) |
 
-## Arquitetura
+## Architecture
 
 ```mermaid
 flowchart LR
-  A[Aluno · browser] -->|Next.js App Router| B[Vercel]
+  A[Student · browser] -->|Next.js App Router| B[Vercel]
   A -->|Web Speech API| A
   B -->|Auth + RLS| C[(Supabase PostgreSQL)]
-  B -->|prompt pedagógico, quotas no servidor| D[Groq / OpenAI]
+  B -->|pedagogical prompt, server-side quotas| D[Groq / OpenAI]
   C -->|consume_ai_quota · consume_summary_quota| B
 ```
 
-- Preferências de acessibilidade: `lib/a11y-prefs.mjs` → atributos `data-a11y-*` no `<html>` → `app/styles/accessibility.css` e tokens de alto contraste em `tokens.css`.
-- Voz: `components/ReadAloudButton.tsx` (speechSynthesis) e `components/VoiceInputButton.tsx` (SpeechRecognition), só aparecem onde o browser suporta.
+- Accessibility preferences: `lib/a11y-prefs.mjs` → `data-a11y-*` attributes on `<html>` → `app/styles/accessibility.css` and high-contrast tokens in `tokens.css`.
+- Voice: `components/ReadAloudButton.tsx` (speechSynthesis) and `components/VoiceInputButton.tsx` (SpeechRecognition); they only appear where the browser supports them.
 
-## Executar localmente
+## Run locally
 
 ```bash
 npm ci
-cp .env.example .env.local   # preenche as chaves
+cp .env.example .env.local   # fill in your keys
 npm run dev
 ```
 
-Detalhes em [`docs/SETUP.md`](docs/SETUP.md). Verificações: `npm run typecheck`, `npm test`, `npm run build`.
+Full setup (all SQL migrations, anonymous sign-ins, AI key): [`docs/SETUP.md`](docs/SETUP.md). Checks: `npm run typecheck`, `npm test`, `npm run build`.
 
-## Segurança e honestidade do produto
+## Security and honesty of the product
 
-- RLS por `auth.uid()`; plano e quotas só alteráveis no servidor.
-- Chaves só no servidor. Sem chave de IA, o assistente devolve erro explícito e **nunca simula respostas**.
-- A IA lembra que pode errar e não apresenta exercícios gerados como exames oficiais.
-- Limitações conhecidas (ex.: consentimento parental ainda não verificado): [`docs/SUBMISSION.md`](docs/SUBMISSION.md#limitações-conhecidas).
+- Row-level security by `auth.uid()`; plan and quotas can only be changed on the server.
+- Keys stay on the server. Without an AI key the assistant returns an explicit error and **never fakes answers**.
+- The AI reminds students it can be wrong and does not present generated exercises as official exams.
+- Known limitations (e.g. parental consent is not yet verified; guest sessions share the free-plan limits): [`docs/SUBMISSION.md`](docs/SUBMISSION.md#known-limitations).
 
-## Equipa
+## Team
 
 Pedro Ramos · Martim · Vicente
 
-## Licença
+## License
 
 [MIT](LICENSE)
