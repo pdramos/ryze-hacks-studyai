@@ -29,7 +29,7 @@ The rules say the project must be new and built during the event. StudyAI is not
 - `/privacy` and `/terms` are drafts with fields still to be completed.
 - Premium is activated manually; there are no payments.
 - Without Supabase and an AI key the app does not work fully. There is no demo mode by design: we never simulate AI answers.
-- Guest sessions use the same free-plan limits as registered users (10 AI questions per day). The Groq free tier (30 requests/minute, 1,000/day) can run out with many testers.
+- Guest sessions have smaller limits (5 AI questions per day, 3 summaries per month) than a free account (10 and 12), but a visitor can open several guest sessions, so a determined user could still spend the shared AI budget. The Groq free tier (30 requests/minute, 1,000/day) can run out with many testers.
 - Voice input works only in browsers that support SpeechRecognition (Chrome, Edge, Safari); the button is hidden elsewhere.
 - Interface and AI replies are in English; the AI keeps Portuguese curriculum terms (e.g. "exame nacional") with an English explanation.
 

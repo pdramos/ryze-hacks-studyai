@@ -17,7 +17,7 @@ A student juggles a notebook, a class group chat, Google, YouTube and a to-do ap
 
 ## Try it in 30 seconds (for judges)
 
-1. Open https://studyai-umber.vercel.app and click **Try without an account**. You enter instantly as a guest (anonymous session, free-plan limits: 10 AI questions per day).
+1. Open https://studyai-umber.vercel.app and click **Try without an account**. You enter instantly as a guest (anonymous session, guest limits: 5 AI questions per day and 3 summaries per month; a free account gets 10 and 12).
 2. Click the **Accessibility** button (bottom-right, on every page, also before entering): try "Very readable", "High contrast" and "Extra large".
 3. **Assistant** → ask *"Explain quadratic functions step by step."* → press 🔊 to hear the answer, **Explain it simpler** to re-explain, or the microphone to dictate a question (Chrome/Edge).
 4. **Summaries** → paste two paragraphs of notes → **Create summary** → **Read the summary aloud**.
@@ -86,7 +86,7 @@ Full setup (all SQL migrations, anonymous sign-ins, AI key): [`docs/SETUP.md`](d
 - Row-level security by `auth.uid()`; plan and quotas can only be changed on the server.
 - Keys stay on the server. Without an AI key the assistant returns an explicit error and **never fakes answers**.
 - The AI reminds students it can be wrong and does not present generated exercises as official exams.
-- Known limitations (e.g. parental consent is not yet verified; guest sessions share the free-plan limits): [`docs/SUBMISSION.md`](docs/SUBMISSION.md#known-limitations).
+- Known limitations (e.g. parental consent is not yet verified; guest sessions are limited to 5 AI questions per day, but anyone can create more guest sessions): [`docs/SUBMISSION.md`](docs/SUBMISSION.md#known-limitations).
 
 ## Team
 
